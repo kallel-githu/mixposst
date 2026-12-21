@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exclusão de Dados · Mix Post</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    max-width: 780px; margin: 0 auto; padding: 48px 22px 80px;
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #1b1f24; background: #fff;
+  }
+  @media (prefers-color-scheme: dark) { body { color: #e6e8eb; background: #111418; } }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 1.08rem; margin: 2.1em 0 .5em; }
+  h3 { font-size: .98rem; margin: 1.5em 0 .3em; }
+  .updated { color: #6b7280; font-size: .88rem; margin: 0 0 2.2em; }
+  ul, ol { padding-left: 1.35em; }
+  li { margin: .4em 0; }
+  code { background: rgba(127,127,127,.15); padding: .1em .35em; border-radius: 5px; font-size: .9em; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .92rem; }
+  th, td { border: 1px solid rgba(127,127,127,.35); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: rgba(127,127,127,.12); }
+  .box { border-left: 3px solid #2f6bff; background: rgba(47,107,255,.07); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 1.2em 0; }
+  footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid rgba(127,127,127,.3); color: #6b7280; font-size: .85rem; }
+  a { color: #2f6bff; }
+</style>
+</head>
+<body>
+
+<h1>Exclusão de Dados do Usuário — Mix Post</h1>
+<p class="updated">Última atualização: 21 de dezembro de 2026</p>
+
+<p>
+  Esta página explica como excluir os dados tratados pelo aplicativo <strong>Mix Post</strong>,
+  ferramenta de publicação agendada de Stories do Instagram. O Mix Post é executado no
+  computador do próprio usuário e não mantém servidores, contas em nuvem ou banco de dados
+  remoto.
+</p>
+
+<div class="box">
+  <strong>Resumo:</strong> você pode apagar tudo em três caminhos — (1) pelo próprio painel do
+  app, (2) revogando o acesso no Facebook e (3) solicitando por e-mail. Nenhum dado seu fica
+  armazenado conosco fora do seu computador.
+</div>
+
+<h2>1. Quais dados o Mix Post guarda</h2>
+
+<table>
+  <thead>
+    <tr><th>Dado</th><th>Onde fica</th><th>Como excluir</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Token de acesso, IG User ID, App ID e App Secret</td>
+      <td>Banco local <code>data/app.db</code></td>
+      <td>Painel → Configuração da API → apagar os campos e salvar</td>
+    </tr>
+    <tr>
+      <td>Imagens e vídeos agendados</td>
+      <td>Pasta local <code>uploads/</code></td>
+      <td>Agenda → botão <strong>Excluir</strong> em cada item</td>
+    </tr>
+    <tr>
+      <td>Registro de publicações (data, status, erro)</td>
+      <td>Banco local <code>data/app.db</code></td>
+      <td>Apagar o item na agenda, ou excluir o arquivo do banco</td>
+    </tr>
+    <tr>
+      <td>Stories já publicados no Instagram</td>
+      <td>Servidores da Meta / Instagram</td>
+      <td>App do Instagram → story → <strong>Excluir</strong> (o Mix Post não consegue apagar)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2. Excluir pelo próprio painel (imediato)</h2>
+
+<h3>2.1 Remover um agendamento e a mídia</h3>
+<ol>
+  <li>Abra o painel do Mix Post no seu computador (<code>http://127.0.0.1:3900</code>).</li>
+  <li>Na seção <strong>Agenda</strong>, localize o item desejado.</li>
+  <li>Clique em <strong>Excluir</strong> e confirme.</li>
+  <li>O registro é removido do banco e o arquivo de mídia é apagado do disco.</li>
+</ol>
+
+<h3>2.2 Remover as credenciais de acesso</h3>
+<ol>
+  <li>Abra <strong>Configuração da API</strong>.</li>
+  <li>Apague os campos <em>Access Token</em>, <em>App Secret</em> e <em>IG User ID</em>.</li>
+  <li>Clique em <strong>Salvar</strong>.</li>
+  <li>O app deixa de ter qualquer acesso à sua conta do Instagram.</li>
+</ol>
+
+<h3>2.3 Apagar tudo de uma vez</h3>
+<ol>
+  <li>Feche o aplicativo.</li>
+  <li>Apague a pasta <code>data/</code> (banco com configurações e registros).</li>
+  <li>Apague a pasta <code>uploads/</code> (todas as mídias).</li>
+</ol>
+<p>Não há cópia em nenhum outro lugar: não há backup em nuvem, servidor de terceiros ou
+  compartilhamento com outros aplicativos.</p>
+
+<h2>3. Revogar o acesso no Facebook (recomendado)</h2>
+
+<p>
+  Revogar o aplicativo remove a autorização diretamente na Meta e invalida o token na hora,
+  mesmo que ele ainda esteja salvo no seu computador:
+</p>
+<ol>
+  <li>Acesse <a href="https://www.facebook.com/settings?tab=applications">Facebook → Configurações → Apps e sites</a>.</li>
+  <li>Localize o aplicativo <strong>Mix Post</strong>.</li>
+  <li>Clique em <strong>Remover</strong> e confirme.</li>
+</ol>
+<p>Depois disso, qualquer chamada do app ao Instagram falha com erro de autenticação.</p>
+
+<h2>4. Solicitar a exclusão por e-mail</h2>
+
+<p>
+  Você também pode solicitar a exclusão dos dados enviando um e-mail para
+  <strong>abasmithk@gmail.com</strong> com:
+</p>
+<ul>
+  <li>Assunto: <strong>Exclusão de dados — Mix Post</strong></li>
+  <li>O nome de usuário do Instagram utilizado no app</li>
+  <li>Qualquer identificador que ajude a localizar os registros</li>
+</ul>
+
+<p>
+  Como o aplicativo não mantém dados em servidores próprios, o pedido será atendido com a
+  confirmação das instruções de exclusão local e, quando aplicável, do encerramento do acesso
+  do app à conta. Prazo de resposta: <strong>até 30 dias</strong>.
+</p>
+
+<h2>5. O que é excluído e o que permanece</h2>
+
+<table>
+  <thead><tr><th>Situação</th><th>Resultado</th></tr></thead>
+  <tbody>
+    <tr><td>Item excluído na agenda</td><td>Mídia apagada do disco + registro removido do banco</td></tr>
+    <tr><td>Token apagado no painel</td><td>App perde o acesso à conta imediatamente</td></tr>
+    <tr><td>App removido no Facebook</td><td>Autorização revogada na Meta; token inválido</td></tr>
+    <tr><td>Pasta <code>data/</code> apagada</td><td>Configurações, histórico e logs eliminados</td></tr>
+    <tr><td>Story já publicado</td><td><strong>Permanece no Instagram</strong> — deve ser excluído no app do Instagram ou expira em 24h</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Dados tratados pela Meta</h2>
+
+<p>
+  O Mix Post envia mídia e token à API oficial do Instagram apenas para publicar o conteúdo
+  solicitado pelo usuário. Dados que a <strong>Meta Platforms, Inc.</strong> mantém em suas
+  próprias plataformas (conta, publicações, métricas) são regidos pela
+  <a href="https://www.facebook.com/privacy/policy">Política de Privacidade da Meta</a> e
+  devem ser gerenciados nas configurações da conta do Facebook/Instagram.
+</p>
+
+<h2>7. Contato</h2>
+
+<p>
+  Dúvidas sobre exclusão de dados:
+  <strong>abasmithk@gmail.com</strong>
+</p>
+
+<footer>
+  Mix Post · ferramenta pessoal de publicação agendada via Instagram Graph API (Meta).
+  Consulte também a
+  <a href="politica-de-privacidade.html">Política de Privacidade</a>.
+</footer>
+
+</body>
+</html>
